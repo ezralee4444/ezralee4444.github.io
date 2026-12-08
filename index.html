@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezra Lee | Civil Engineering Portfolio</title>
+<meta name="claude:search" content="A simple personal civil engineering student portfolio with a navy interactive contour-map header that shows live coordinates. It has project write-ups with photo banners, a steel connection CAD drawing, a topographic survey map and water treatment lab graphs that open in a zoomable viewer, plus a résumé and contact section.">
+<meta name="description" content="Portfolio of Ezra Lee, civil engineering student at the University of Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Colours (change here) ---------- */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1521);--ink:light-dark(#18222f,#e5ebf2);--mute:light-dark(#5a6778,#9dabbc);
+  --line:light-dark(#dfe4ea,#243145);--panel:light-dark(#f4f6f9,#121c2b);--link:light-dark(#1f56b3,#80b3ff);
+  --navy:#0c1e38;--navy2:#152c4d;--sky:#6fb1ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+h3{font-size:18px;font-weight:600;margin:28px 0 8px}
+a{color:var(--link);text-underline-offset:3px}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:22px}li{margin:4px 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(5vw,18px)}
+.wide{max-width:1100px}
+section{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin:8px 0 24px}
+.note{font-size:15px;color:var(--mute);font-style:italic}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--navy);color:#e8eef6}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:60px;max-width:1100px}
+.mark{color:#fff;text-decoration:none;font-size:19px;font-weight:700}
+.links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.links>a,.dd>button{color:#d3deea;text-decoration:none;font:inherit;font-size:15px;font-weight:500;background:none;border:0;padding:10px 13px;border-radius:6px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px}
+.links>a:hover,.dd>button:hover{background:var(--navy2);color:#fff}
+.dd{position:relative}
+.dd .chev{transition:transform .2s}.dd.open .chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 6px);width:290px;background:#fff;border:1px solid #dfe4ea;border-radius:8px;padding:6px;box-shadow:0 14px 34px rgba(6,18,36,.22);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.dd.open .dd-menu{opacity:1;transform:none;pointer-events:auto}
+.dd-menu a{display:block;padding:9px 12px;border-radius:6px;color:#18222f;text-decoration:none;font-size:15px}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:#eef3f9}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid #2c4669;color:#fff;font:inherit;border-radius:6px;padding:8px 14px;min-height:44px}
+.mobile{display:none}
+@media(max-width:780px){.links{display:none}.menu-btn{display:block}
+ .mobile{display:block;max-height:0;overflow:hidden;transition:max-height .3s;background:var(--navy2)}
+ .mobile.open{max-height:600px}.mobile a{display:block;padding:12px max(5vw,18px);color:#e8eef6;text-decoration:none;border-top:1px solid #213b5e}}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="mark" href="#top">Ezra Lee</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <div class="dd" id="workDD">
+        <button aria-expanded="false" aria-controls="workMenu">Projects <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu" id="workMenu">
+          <a href="#survey">Survey Camp</a>
+          <a href="#steel">Steel Connection Design</a>
+          <a href="#filtration">Water Filtration Lab</a>
+          <a href="#ebc">EBC Estimating Internship</a>
+          <a href="#seismic">Seismic Design Team</a>
+          <a href="#wayfinding">Gerstein Library Wayfinding</a>
+        </div>
+      </div>
+      <a href="#resume">Résumé</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+  </div>
+  <div class="mobile" id="mobileMenu">
+    <a href="#about">About</a><a href="#survey">Survey Camp</a><a href="#steel">Steel Connection Design</a><a href="#filtration">Water Filtration Lab</a><a href="#ebc">EBC Estimating Internship</a><a href="#seismic">Seismic Design Team</a><a href="#wayfinding">Gerstein Library Wayfinding</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===================== HEADER (interactive contour map) ===================== -->
+<style>
+.hero{position:relative;background:var(--navy);color:#fff;min-height:min(70vh,620px);display:flex;align-items:flex-end;overflow:hidden;cursor:crosshair}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,30,56,.9) 0%,rgba(12,30,56,.5) 45%,rgba(12,30,56,0) 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%;max-width:1100px;padding-bottom:clamp(30px,5vw,54px);padding-top:100px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;pointer-events:none}
+.hero h1{font-size:clamp(42px,6.5vw,72px);font-weight:700;letter-spacing:-.02em}
+.hero p{max-width:34em;color:#d3dfed;margin:12px 0 0}
+.readout{background:rgba(7,20,38,.82);border:1px solid #2a476d;border-radius:8px;padding:12px 16px;min-width:210px;font-variant-numeric:tabular-nums}
+.readout .t{font-size:13px;color:#9fb6d1}
+.readout dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:6px 0 0;font-size:15px}
+.readout dt{color:#9fb6d1}.readout dd{margin:0;text-align:right;font-weight:600}
+.readout .z{color:var(--sky)}
+@media(max-width:600px){.hero{min-height:560px}.hero::after{background:linear-gradient(0deg,rgba(12,30,56,.95) 40%,rgba(12,30,56,.3) 100%)}.readout{width:100%}}
+</style>
+<header class="hero" id="top">
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <h1>Ezra Lee</h1>
+      <p>Third-year Civil Engineering student at the University of Toronto (PEY Co-op, Minor in Engineering Business). Interested in structural design, surveying and construction.</p>
+    </div>
+    <div class="readout" aria-label="Map coordinates">
+      <div class="t">Hover over the map</div>
+      <dl><dt>Northing</dt><dd id="roN">-51.559</dd><dt>Easting</dt><dd id="roE">214.641</dd><dt>Elevation</dt><dd class="z" id="roZ">313.26 m</dd></dl>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="wrap">
+    <h2>About Me</h2>
+    <p class="sub">Civil Engineering, University of Toronto, Class of 2029</p>
+    <!-- EDIT: your introduction -->
+    <p>I'm Ezra Lee, a third-year civil engineering student at the University of Toronto in the PEY Co-op program, with a minor in Engineering Business. The part of civil engineering I find most interesting is where a design meets the people who have to build it: the estimators, fabricators and site crews who turn a drawing into something that stands up.</p>
+    <p>That interest came from work. Last summer I was an estimation intern at EBC in Vancouver, measuring quantities off drawings, weighing steel, planning crane lifts and comparing subcontractor quotes for dams, culverts, watermains and a highway project. Every unclear note on a drawing turned into an RFI, a phone call or a contingency in the price. I came back to school wanting my own work to be the kind that doesn't need those calls.</p>
+    <p>I believe a civil engineer's work should be judged by whether it can be built safely, priced honestly and trusted by the public for a long time. The projects on this site cover surveying, steel design, water treatment, construction estimating and design work, and each one shows a different part of how I approach that.</p>
+    <h3>Projects on this site</h3>
+    <ul>
+      <li><a href="#survey">Survey Camp</a>: topographic map made with a total station (CME358)</li>
+      <li><a href="#steel">Steel Connection Design</a>: beam-to-column connection drawings (CIV312)</li>
+      <li><a href="#filtration">Water Filtration Lab</a>: dual-media filter performance (CIV342)</li>
+      <li><a href="#ebc">EBC Estimating Internship</a>: takeoffs and bids on heavy civil projects</li>
+      <li><a href="#seismic">Seismic Design Team</a>: competition tower, 2nd place in 2025</li>
+      <li><a href="#wayfinding">Gerstein Library Wayfinding</a>: signage redesign as project manager</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SHARED: photo banners + zoomable figures ===================== -->
+<style>
+.banner{position:relative;display:block;width:100%;height:clamp(240px,38vw,420px);padding:0;border:0;overflow:hidden;cursor:zoom-in;background:var(--navy);color:#fff;text-align:left;font:inherit}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.banner:hover img{transform:scale(1.03)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,20,38,.85) 0%,rgba(8,20,38,.15) 60%)}
+.banner .cap{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 max(5vw,18px) 22px;max-width:900px;margin:0 auto}
+.banner h2{color:#fff}
+.banner small{display:block;color:#d3dfed;font-size:14px;margin-top:6px}
+.banner .vp{position:absolute;z-index:1;right:14px;top:14px;background:rgba(8,20,38,.75);font-size:13px;padding:6px 11px;border-radius:6px}
+section.has-banner{padding-top:0}
+section.has-banner .wrap{padding-top:clamp(28px,4vw,44px)}
+.fig{margin:28px 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fig .zbtn{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative}
+.fig .zbtn img{display:block;width:100%;height:auto}
+.fig .hint{position:absolute;right:10px;bottom:10px;background:rgba(12,30,56,.85);color:#fff;font-size:13px;padding:5px 10px;border-radius:6px}
+.fig figcaption{padding:10px 14px;font-size:14.5px;color:var(--mute);border-top:1px solid var(--line)}
+.views{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);font-size:14px;align-items:center}
+.views span{color:var(--mute);margin-right:4px}
+.chip{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--link);color:var(--link)}
+.figrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.figrow .fig{margin:0}
+@media(max-width:760px){.figrow{grid-template-columns:1fr}}
+</style>
+
+<!-- ===================== SURVEY CAMP ===================== -->
+<section id="survey" class="has-banner">
+  <button class="banner" data-zoom data-title="Laying out a highway curve at survey camp" aria-label="Open photo: laying out a highway curve at survey camp">
+    <img src="assets/survey-camp-highway-curve.jpg" alt="Students with total stations on tripods and survey stakes in a grassy field surrounded by forest, laying out a highway curve">
+    <span class="vp">View photo</span>
+    <span class="cap"><h2>Survey Camp: Topographic Map</h2><small>Laying out a highway curve at survey camp</small></span>
+  </button>
+  <div class="wrap">
+    <p class="sub">CME358 Survey Camp · September 2026 · Party 305 (4 students)</p>
+    <p>CME358 is the field course U of T civil and mineral engineering students take at the start of third year. The main assignment is a topographic map: each party gets a piece of land and has to map it using only its own measurements. Our site, Pink Ridge Loop, covers about 140 m east to west and 100 m north to south, running from the camp buildings and access road up into a forested ridge. The camp also included other field exercises, like laying out the highway curve in the photo above.</p>
+    <p>We ran a closed traverse around the site with a total station and prism, setting temporary nails as stations and carrying coordinates from one setup to the next. From those stations we shot building corners, gates, trees, poles, pipes and enough ground points to draw contours. The ground rises about 33 m across the site, from around 282 m near the road to 315 m at the ridge, relative to an assumed elevation of 299.52 m at our first station.</p>
+    <p>The final map was drawn by hand at 1:250 with 1 m contours, a 20 m grid, and each traverse leg labelled with its azimuth and horizontal distance.</p>
+    <h3>What I did</h3>
+    <!-- EDIT: describe exactly what you did on your party -->
+    <ul>
+      <li>Operated the total station and held the prism during the traverse and detail shots</li>
+      <li>Recorded angles and distances and helped reduce them to coordinates and elevations</li>
+      <li>Worked with my party to plot the points and draw the contours</li>
+    </ul>
+    <h3>Skills</h3>
+    <ul>
+      <li>Total station setup and data collection</li>
+      <li>Traverse closure and coordinate calculations</li>
+      <li>Contouring and drafting to scale</li>
+    </ul>
+    <p class="note">Group project: fieldwork, calculations and drafting were shared within Party 305.</p>
+  </div>
+  <div class="wrap wide">
+    <figure class="fig">
+      <div class="views"><span>Zoom to:</span>
+        <!-- data-view = x, y, width, height in image pixels (image is 1850 × 1400) -->
+        <button class="chip" data-view="200,760,520,580">Camp buildings</button>
+        <button class="chip" data-view="60,520,380,300">Gates and road</button>
+        <button class="chip" data-view="750,60,750,940">Ridge contours</button>
+        <button class="chip" data-view="1480,520,320,240">Station C</button>
+        <button class="chip" data-view="1495,790,295,600">Legend</button>
+      </div>
+      <button class="zbtn" data-zoom data-title="Pink Ridge Loop topographic map, 1:250" aria-label="Open the survey map in the zoom viewer">
+        <img src="assets/survey-pink-ridge-loop.jpg" width="1850" height="1400" alt="Hand-drawn topographic map of Pink Ridge Loop with contours, camp buildings, road, treelines, traverse lines and a legend" loading="lazy">
+        <span class="hint">Click to zoom</span>
+      </button>
+      <figcaption>Pink Ridge Loop topographic map, drawn by Party 305 at 1:250.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== STEEL CONNECTION DESIGN ===================== -->
+<section id="steel">
+  <div class="wrap">
+    <h2>Steel Connection Design</h2>
+    <p class="sub">CIV312 Steel and Timber Design · Fall 2026 · Design team project</p>
+    <p>For the CIV312 term project, our design team acted as the structural consultant for a new two-storey steel office building in Québec City. The building is 30 m by 24 m, with office wings, a one-storey events hall, a rooftop patio and a 60 kN mechanical unit on the roof. Wind is resisted by braced frames in the north-south direction and moment frames in the east-west direction. Everything was designed to CSA S16-24 and NBCC 2020, using an ETABS model checked with hand calculations.</p>
+    <p>The drawing below is the connection sheet I made for the final submission. It shows where a W530×82 girder connects to the columns. In the gravity frame, the girder connects to the web of a W200×52 column with a single 350W shear tab that is fillet welded to the column and bolted to the girder with two M24 A325 bolts. In the moment frame, the same girder connects to a W310×79 column. All views are drawn at 1:10 with centrelines, bolt spacing, edge distances and weld symbols.</p>
+    <p>Designing the shear tab meant checking the bolts through the girder web and the weld to the column. The project required the weld to be sized for 1.5 times the factored shear to account for the eccentric load.</p>
+    <h3>Building and loads</h3>
+    <ul>
+      <li>Storey heights of 4.0 m and 3.5 m; 4 bays of 7.5 m by 3 bays of 8.0 m</li>
+      <li>Wind pressures of 3.0, −1.9 and −2.9 kPa, checked in both directions</li>
+      <li>NBCC 2020 snow and live loads with load combinations 1 to 4</li>
+      <li>G40.21 350W steel for W-sections, angles and plates</li>
+    </ul>
+    <h3>Skills</h3>
+    <ul>
+      <li>Steel design to CSA S16-24</li>
+      <li>Bolted and welded connection design</li>
+      <li>Drafting structural details in CAD</li>
+      <li>ETABS modelling</li>
+    </ul>
+    <p class="note">Team project: member design was shared within the team. The connection drawings are my own work.</p>
+  </div>
+  <div class="wrap wide">
+    <figure class="fig">
+      <div class="views"><span>Zoom to:</span>
+        <!-- image is 3601 × 1977 -->
+        <button class="chip" data-view="0,30,900,870">Beam elevation</button>
+        <button class="chip" data-view="1040,0,720,900">Elevation B-B</button>
+        <button class="chip" data-view="1980,30,780,870">Elevation C-C</button>
+        <button class="chip" data-view="60,760,1020,1000">Gravity connection</button>
+        <button class="chip" data-view="1060,780,660,1010">Section A-A</button>
+        <button class="chip" data-view="1760,760,1140,1000">Moment frame connection</button>
+        <button class="chip" data-view="2880,790,721,1010">Elevation E-E</button>
+      </div>
+      <button class="zbtn" data-zoom data-title="Beam-to-column connections, CIV312, 1:10" aria-label="Open the connection drawing in the zoom viewer">
+        <img src="assets/civ312-connections.png" width="3601" height="1977" alt="CAD drawing of beam-to-column shear tab connections at 1:10 with a W530x82 girder, W200x52 and W310x79 columns, M24 bolts and fillet weld symbols" loading="lazy">
+        <span class="hint">Click to zoom</span>
+      </button>
+      <figcaption>Beam-to-column connection drawing, drafted in CAD at 1:10. Dimensions in mm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== WATER FILTRATION LAB ===================== -->
+<section id="filtration">
+  <div class="wrap">
+    <h2>Water Filtration Lab</h2>
+    <p class="sub">CIV342 Water and Wastewater Treatment Processes · November 2026 · Group lab report (4 students)</p>
+    <p>This lab tested how well a small dual-media filter removes turbidity from water, and how its head loss builds up as it collects solids. The filter was a 2.5 cm diameter column with 5 cm of anthracite over 5 cm of fine sand, sitting on 10 cm of gravel. We pumped turbid water (34.5 NTU) through it at 0.2 L/min for 30 minutes and took effluent turbidity and manometer readings every 5 minutes. For the last reading we stirred the feed tank to simulate filter breakthrough.</p>
+    <p>Effluent turbidity dropped from 5.89 NTU after the first litre to 2.44 NTU after 5 L, so removal improved from 83% to 93% as captured particles became new collection sites in the media. Total head loss rose from 0.128 m to 0.173 m. Almost all of that increase was in the sand layer (0.042 m compared with 0.004 m in the anthracite), which suggests larger particles passed through the coarser anthracite and clogged the sand. Even at its best, the effluent was well above Canadian drinking water turbidity guidelines, so we suggested adding a coagulant, lowering the flow rate, or using deeper or finer media.</p>
+    <p>We also back-calculated the sphericity of each medium from the clean-bed head loss. Anthracite came out at 0.73 (0.66 using the lecture value of k = 5), close to the expected 0.4 to 0.7. The sand came out at 1.12, which is physically impossible, so instead of reporting it as a result we treated it as a sign of error in the assumed porosity or constants.</p>
+    <h3>Key results</h3>
+    <ul>
+      <li>Turbidity removal of 83% to 93% before breakthrough</li>
+      <li>Head loss increased 0.045 m over 5 L, mostly in the sand layer</li>
+      <li>Simulated breakthrough raised effluent turbidity to 87.8 NTU</li>
+      <li>Anthracite sphericity 0.73; sand result flagged as an error</li>
+    </ul>
+    <h3>Skills</h3>
+    <ul>
+      <li>Running a lab procedure and recording data as a team</li>
+      <li>Head loss and filtration calculations</li>
+      <li>Checking results against guidelines and expected ranges</li>
+      <li>Technical report writing</li>
+    </ul>
+    <!-- EDIT: describe which parts of the report you wrote -->
+    <p class="note">Group report written with three classmates.</p>
+  </div>
+  <div class="wrap wide">
+    <div class="figrow" style="margin-top:28px">
+      <figure class="fig">
+        <button class="zbtn" data-zoom data-title="Filtration apparatus schematic" aria-label="Open the filter schematic in the zoom viewer">
+          <img src="assets/civ342-filter-schematic.png" width="483" height="379" alt="Schematic of the dual-media filter apparatus with anthracite, fine sand and gravel layers, two manometers, pump, feed tank and effluent tank" loading="lazy"><span class="hint">Zoom</span>
+        </button>
+        <figcaption>Filter apparatus (schematic provided with the lab)</figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="zbtn" data-zoom data-title="Effluent turbidity vs. filtrate volume" aria-label="Open the turbidity graph in the zoom viewer">
+          <img src="assets/civ342-turbidity.png" width="1200" height="742" alt="Graph of effluent turbidity falling from 5.89 to 2.44 NTU over 5 litres, then rising to 87.8 NTU at simulated breakthrough" loading="lazy"><span class="hint">Zoom</span>
+        </button>
+        <figcaption>Effluent turbidity vs. filtrate volume</figcaption>
+      </figure>
+      <figure class="fig">
+        <button class="zbtn" data-zoom data-title="Head loss vs. filtrate volume" aria-label="Open the head loss graph in the zoom viewer">
+          <img src="assets/civ342-headloss.png" width="1200" height="742" alt="Graph of total, anthracite and fine sand head loss increasing with filtrate volume" loading="lazy"><span class="hint">Zoom</span>
+        </button>
+        <figcaption>Head loss vs. filtrate volume</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EBC INTERNSHIP ===================== -->
+<section id="ebc" class="has-banner">
+  <button class="banner" data-zoom data-title="Highway construction site in the Vancouver area" aria-label="Open photo: highway construction site visited during the EBC internship">
+    <img style="object-position:center 62%" src="assets/ebc-highway-site.jpg" alt="Highway interchange construction site with excavators, gravel stockpiles, a new retaining wall and traffic diverted through orange barrels, with mountains behind" loading="lazy">
+    <span class="vp">View photo</span>
+    <span class="cap"><h2>Estimating Internship at EBC</h2><small>A highway construction site I visited during my internship</small></span>
+  </button>
+  <div class="wrap">
+    <p class="sub">Estimation Intern · EBC, Vancouver, BC · May to August 2026</p>
+    <p>EBC is a general contractor that bids on large infrastructure projects. In the Vancouver office I worked with the estimating team on live bids, which meant measuring, counting and pricing other engineers' designs on real deadlines.</p>
+    <p>On the John Hart Dam I did quantity takeoffs, steel weight estimates, crane lifting plans and RFI updates in Bluebeam. On several other projects I handled subcontractor procurement: sending out packages, collecting quotes and making cost comparison tables in BuildingConnected so the team could price competitively. For the $130M Peardonville Highway 1 Improvements I followed the bid from start to finish, doing takeoffs, reviewing the scope, and going to site visits and coordination meetings.</p>
+    <p>Pricing other people's designs showed me how much a clear drawing is worth, and how fast an unclear one turns into cost and risk for the contractor.</p>
+    <h3>Projects I worked on</h3>
+    <!-- EDIT: add or remove projects -->
+    <ul>
+      <li>Peardonville Highway 1 Improvements ($130M): takeoffs, scope review, site visits, full bid</li>
+      <li>Fishtrap Creek Culvert ($20M): subcontractor procurement and quote comparison</li>
+      <li>John Hart Dam: takeoffs, steel weights, crane lift plans, RFIs</li>
+      <li>NiTi Wind Farm: subcontractor procurement</li>
+      <li>Coquitlam No. 4 Watermain: subcontractor procurement</li>
+      <li>Port Moody No. 3 Main: subcontractor procurement</li>
+    </ul>
+    <h3>Skills</h3>
+    <ul>
+      <li>Quantity takeoffs and steel weight estimates</li>
+      <li>Crane lifting plans</li>
+      <li>Subcontractor procurement and quote comparison</li>
+      <li>Bluebeam and BuildingConnected</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== SEISMIC DESIGN TEAM ===================== -->
+<section id="seismic">
+  <div class="wrap">
+    <h2>Seismic Design Team</h2>
+    <p class="sub">U of T Seismic Design Team · General Member, Assembly · February 2025 to present</p>
+    <p>The Seismic Design Team designs, builds and tests a small-scale tower for an earthquake engineering competition. I joined the assembly group in my first year. Our job was to take the design team's drawings and turn them into a physical model that performs the way the analysis predicts.</p>
+    <p>That meant reading the drawings closely, planning the order of construction, and choosing build methods that kept the joints strong and the dimensions accurate. After testing, we improved the model based on how it performed. Our tower placed 2nd at the 2025 Seismic Design Competition.</p>
+    <h3>What I did</h3>
+    <ul>
+      <li>Interpreted member and joint drawings</li>
+      <li>Planned the construction sequence</li>
+      <li>Built, tested and refined the tower with the team</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== GERSTEIN WAYFINDING ===================== -->
+<section id="wayfinding">
+  <div class="wrap">
+    <h2>Gerstein Library Wayfinding</h2>
+    <p class="sub">First-year design project · Project Manager · January to April 2025</p>
+    <p>Gerstein is one of the busiest libraries on campus, and it's easy to get lost in. Our team redesigned its pathfinding and signage so students could find their way without asking for help.</p>
+    <p>We based the design on accessibility: colour coding to group areas of the building, and multilingual signs for students who don't all read English first. We also designed a digital interface in Figma to go with the physical signs, and wrote several design documents to support the proposal. As project manager I kept the team on schedule and brought the documents together into one proposal.</p>
+    <h3>Skills</h3>
+    <ul>
+      <li>Project management and team leadership</li>
+      <li>User-centred and accessible design</li>
+      <li>Design documentation and prototyping in Figma</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== RÉSUMÉ ===================== -->
+<style>
+.job{margin-top:18px}
+.job-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job-h strong{font-weight:600}.job-h span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.org{color:var(--mute);font-size:15px}
+.job ul{margin-top:6px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cols3 h4{margin:0 0 4px;font-size:15px}
+@media(max-width:640px){.cols3{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;padding:10px 18px;border-radius:6px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;margin-top:8px}
+</style>
+<section id="resume">
+  <div class="wrap">
+    <h2>Résumé</h2>
+    <a class="btn" id="pdfBtn" href="assets/Ezra_Lee_Resume.pdf" target="_blank" rel="noopener" hidden>Download PDF</a>
+
+    <h3>Education</h3>
+    <div class="job">
+      <div class="job-h"><strong>University of Toronto</strong><span>Sept 2024 – Apr 2029</span></div>
+      <div class="org">BASc Civil Engineering + PEY Co-op, Minor in Engineering Business</div>
+      <p style="margin-top:6px">Relevant courses: Steel and Timber Design, Structural Analysis I, Solid Mechanics I, Fluid Mechanics I, Building Science, Management of Construction, Transport I, Water and Wastewater Treatment Processes, Civil Engineering Graphics, Engineering Mathematics II</p>
+    </div>
+
+    <h3>Experience</h3>
+    <div class="job">
+      <div class="job-h"><strong>Estimation Intern</strong><span>May – Aug 2026</span></div>
+      <div class="org">EBC · Vancouver, BC</div>
+      <ul>
+        <li>Performed quantity takeoffs, steel weight estimates, crane lifting plans and RFI updates for the John Hart Dam using Bluebeam</li>
+        <li>Coordinated subcontractor procurement for the $20M Fishtrap Creek Culvert, NiTi Wind Farm, Coquitlam No. 4 Watermain and Port Moody No. 3 Main, creating cost comparison tables in BuildingConnected</li>
+        <li>Completed takeoffs, interpreted scopes and attended site visits and coordination meetings through the full bid for the $130M Peardonville Highway 1 Improvements</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-h"><strong>Civil Engineering Second Year Class Representative</strong><span>Sept 2025 – Sept 2026</span></div>
+      <div class="org">University of Toronto Engineering Society</div>
+      <ul>
+        <li>Represented 122 second-year civil engineering students as the main liaison with faculty</li>
+        <li>Advocated for academic and policy improvements within the Faculty of Applied Science &amp; Engineering</li>
+        <li>Attended monthly Academic Advocacy Committee meetings</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-h"><strong>General Member: Assembly</strong><span>Feb 2025 – Present</span></div>
+      <div class="org">University of Toronto Seismic Design Team</div>
+      <ul>
+        <li>Built a small-scale tower that placed 2nd at the 2025 Seismic Design Competition</li>
+        <li>Interpreted drawings and planned construction methods to improve structural strength</li>
+      </ul>
+    </div>
+
+    <h3>Projects and Awards</h3>
+    <ul>
+      <li>ITE Motion Commotion Student Debate Competition, 3rd place (Feb 2026)</li>
+      <li>Gerstein Library Wayfinding, Project Manager (Jan – Apr 2025)</li>
+    </ul>
+
+    <h3>Skills</h3>
+    <div class="cols3">
+      <div><h4>Design and analysis</h4><ul><li>ETABS</li><li>SAP2000</li><li>Slide2</li><li>AutoCAD</li><li>Revit</li><li>Rhino3D</li><li>SolidWorks</li><li>Blender</li></ul></div>
+      <div><h4>Construction and GIS</h4><ul><li>Bluebeam</li><li>BuildingConnected</li><li>Procore</li><li>Survey equipment</li><li>ArcGIS</li><li>QGIS</li></ul></div>
+      <div><h4>Programming and general</h4><ul><li>MATLAB</li><li>Python</li><li>Microsoft Office</li><li>Google Workspace</li><li>Project management</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<style>
+.contact{background:var(--navy);color:#dfe8f3;border-top:0}
+.contact h2{color:#fff}
+.contact a{color:#9cc7ff}
+.contact .foot{margin-top:40px;padding-top:16px;border-top:1px solid #213b5e;font-size:14px;color:#8fa7c4}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p style="margin-top:12px">I'm looking for PEY Co-op positions in structural design, construction and estimating.</p>
+    <p>Email: <a href="mailto:ezralee2727@gmail.com">ezralee2727@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/ezra-lee2727/" target="_blank" rel="noopener">linkedin.com/in/ezra-lee2727</a></p>
+    <div class="foot">© 2026 Ezra Lee · Toronto, ON</div>
+  </div>
+</section>
+
+<!-- ===================== ZOOM VIEWER ===================== -->
+<style>
+#viewer{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#0b1626;color:#fff}
+#viewer::backdrop{background:rgba(0,0,0,.6)}
+.vbar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(12,30,56,.95);border-bottom:1px solid #213b5e}
+.vbar strong{font-size:15px;flex:none;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vchips{flex:1;display:flex;gap:6px;overflow-x:auto}
+.vbar .chip{flex:none;background:#152c4d;border-color:#2c4669;color:#e3ebf5}
+.vbar .chip[aria-pressed=true]{border-color:var(--sky);color:var(--sky)}
+.vbtn{flex:none;background:#152c4d;border:1px solid #2c4669;color:#fff;border-radius:6px;min-width:44px;min-height:44px;font:inherit;font-size:18px;cursor:pointer}
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#1a2433}
+.stage.drag{cursor:grabbing}
+.stage img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;background:#fff;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stage.live img{transition:none}
+.vzoom{position:absolute;right:14px;bottom:14px;z-index:2;display:flex;gap:6px;align-items:center;background:rgba(12,30,56,.9);padding:6px;border-radius:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.vzoom span{min-width:52px;text-align:center}
+@media(max-width:600px){.vbar strong{display:none}}
+</style>
+<dialog id="viewer" aria-label="Zoom viewer">
+  <div class="stage" id="stage"><img id="vimg" alt=""></div>
+  <div class="vbar"><strong id="vtitle"></strong><div class="vchips" id="vchips"></div><button class="vbtn" id="vclose" aria-label="Close">×</button></div>
+  <div class="vzoom"><button class="vbtn" id="zout" aria-label="Zoom out">−</button><span id="zlvl">100%</span><button class="vbtn" id="zin" aria-label="Zoom in">+</button><button class="vbtn" id="zfit" style="font-size:14px;padding:0 10px">Fit</button></div>
+</dialog>
+
+<script>
+{
+/* ---------- Header contour map ---------- */
+const cv=document.getElementById('topo'),hero=cv.parentElement,ctx=cv.getContext('2d');
+const roN=document.getElementById('roN'),roE=document.getElementById('roE'),roZ=document.getElementById('roZ');
+// made-up terrain shaped a bit like the survey camp site: flat to the west, ridge to the east
+function elev(u,v){
+  const ridge=1/(1+Math.exp(-(u-0.58-0.07*Math.sin(v*5.5+1.2))*9));
+  const knoll=2.6*Math.exp(-(((u-.24)**2)+((v-.72)**2))/.012);
+  const dip=-1.8*Math.exp(-(((u-.42)**2)+((v-.3)**2))/.02);
+  return 282+33*ridge+knoll+dip+0.9*Math.sin(u*9+v*4);
+}
+let W=0,H=0,base=null;const step=7;
+function build(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=Math.ceil(W/step)+1,rows=Math.ceil(H/step)+1,g=new Float32Array(cols*rows);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)g[j*cols+i]=elev(i*step/W,1-j*step/H);
+  const thin=new Path2D(),bold=new Path2D(),t=(a,b,L)=>(L-a)/(b-a);
+  for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){
+    const a=g[j*cols+i],b=g[j*cols+i+1],c=g[(j+1)*cols+i+1],d=g[(j+1)*cols+i];
+    const lo=Math.ceil(Math.min(a,b,c,d)),hi=Math.floor(Math.max(a,b,c,d)),x=i*step,y=j*step;
+    for(let L=lo;L<=hi;L++){
+      const p=[];
+      if((a<L)!==(b<L))p.push(x+step*t(a,b,L),y);
+      if((b<L)!==(c<L))p.push(x+step,y+step*t(b,c,L));
+      if((d<L)!==(c<L))p.push(x+step*t(d,c,L),y+step);
+      if((a<L)!==(d<L))p.push(x,y+step*t(a,d,L));
+      const P=L%5===0?bold:thin;
+      for(let k=0;k+3<p.length;k+=4){P.moveTo(p[k],p[k+1]);P.lineTo(p[k+2],p[k+3]);}
+    }
+  }
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(160,195,235,.08)';ctx.lineWidth=1;ctx.fillStyle='rgba(170,195,225,.45)';ctx.font='12px Inter, sans-serif';
+  for(let e=90;e<=230;e+=20){const gx=(e-90)/140*W;ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();if(W>560||e%40===10)ctx.fillText(e,gx+4,H-8);}
+  for(let n=-110;n<=-10;n+=20){const gy=H-(n+110)/100*H;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();ctx.fillText(n,W-34,gy-5);}
+  ctx.strokeStyle='rgba(150,190,235,.22)';ctx.stroke(thin);
+  ctx.strokeStyle='rgba(111,177,255,.75)';ctx.lineWidth=1.5;ctx.stroke(bold);
+  base=ctx.getImageData(0,0,cv.width,cv.height);
+}
+function cross(px,py){
+  if(!base)return;ctx.putImageData(base,0,0);
+  ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1;ctx.setLineDash([4,5]);
+  ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.moveTo(0,py);ctx.lineTo(W,py);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.stroke();
+  const u=px/W,v=1-py/H;
+  roE.textContent=(90+u*140).toFixed(3);roN.textContent=(-110+v*100).toFixed(3);roZ.textContent=elev(u,v).toFixed(2)+' m';
+}
+const heroRO=new ResizeObserver(build);heroRO.observe(hero);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();cross(e.clientX-r.left,e.clientY-r.top);});
+hero.addEventListener('pointerleave',()=>{if(base)ctx.putImageData(base,0,0);});
+
+/* ---------- Navigation ---------- */
+const dd=document.getElementById('workDD'),ddBtn=dd.querySelector('button'),hover=matchMedia('(hover:hover)');
+const setDD=o=>{dd.classList.toggle('open',o);ddBtn.setAttribute('aria-expanded',o);};
+ddBtn.addEventListener('click',e=>{e.stopPropagation();setDD(!dd.classList.contains('open'));});
+dd.addEventListener('mouseenter',()=>{if(hover.matches)setDD(true);});
+dd.addEventListener('mouseleave',()=>{if(hover.matches)setDD(false);});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))setDD(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setDD(false);});
+dd.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDD(false)));
+const mb=document.getElementById('menuBtn'),mm=document.getElementById('mobileMenu');
+const setMM=o=>{mm.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';};
+mb.addEventListener('click',()=>setMM(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMM(false)));
+
+/* ---------- Zoom viewer (any element with data-zoom) ---------- */
+const dlg=document.getElementById('viewer'),stage=document.getElementById('stage'),vimg=document.getElementById('vimg'),vbar=document.querySelector('.vbar');
+const vtitle=document.getElementById('vtitle'),vchips=document.getElementById('vchips'),zl=document.getElementById('zlvl');
+let S=1,X=0,Y=0,fitS=1;
+const apply=()=>{vimg.style.transform=`translate(${X}px,${Y}px) scale(${S})`;zl.textContent=Math.round(S/fitS*100)+'%';};
+function frame(x,y,w,h,anim){
+  const bh=vbar.offsetHeight,sw=stage.clientWidth,sh=stage.clientHeight-bh;
+  S=Math.min(sw/w,sh/h)*0.94;X=sw/2-(x+w/2)*S;Y=bh+sh/2-(y+h/2)*S;
+  stage.classList.toggle('live',!anim);apply();
+}
+function fitAll(anim){frame(0,0,vimg.naturalWidth,vimg.naturalHeight,anim);fitS=S;apply();}
+async function openViewer(btn,view){
+  const img=btn.querySelector('img'),fig=btn.closest('figure');
+  vtitle.textContent=btn.dataset.title||'';vimg.alt=img.alt;vchips.innerHTML='';
+  if(fig)fig.querySelectorAll('.views .chip').forEach(c=>{const b=c.cloneNode(true);b.setAttribute('aria-pressed','false');vchips.appendChild(b);
+    b.addEventListener('click',()=>{vchips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');frame(...b.dataset.view.split(',').map(Number),true);});});
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  vimg.src=img.currentSrc||img.src;try{await vimg.decode();}catch(e){}
+  fitAll(false);
+  if(view)requestAnimationFrame(()=>{frame(...view.split(',').map(Number),true);const m=[...vchips.children].find(c=>c.dataset.view===view);if(m)m.setAttribute('aria-pressed','true');});
+}
+document.querySelectorAll('[data-zoom]').forEach(b=>{
+  b.addEventListener('click',()=>openViewer(b));
+  const fig=b.closest('figure');
+  if(fig)fig.querySelectorAll('.views .chip').forEach(c=>c.addEventListener('click',()=>openViewer(b,c.dataset.view)));
+});
+document.getElementById('vclose').addEventListener('click',()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open');});
+function zoomAt(f,cx,cy){const ns=Math.min(Math.max(S*f,fitS*.6),fitS*12);X=cx-(cx-X)*ns/S;Y=cy-(cy-Y)*ns/S;S=ns;apply();}
+const mid=()=>[stage.clientWidth/2,stage.clientHeight/2];
+document.getElementById('zin').addEventListener('click',()=>{stage.classList.remove('live');zoomAt(1.5,...mid());});
+document.getElementById('zout').addEventListener('click',()=>{stage.classList.remove('live');zoomAt(1/1.5,...mid());});
+document.getElementById('zfit').addEventListener('click',()=>fitAll(true));
+stage.addEventListener('wheel',e=>{e.preventDefault();stage.classList.add('live');const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*0.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+const pts=new Map();let pinch=0;
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);stage.classList.add('live','drag');});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){X+=e.clientX-prev[0];Y+=e.clientY-prev[1];apply();}
+  else if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stage.getBoundingClientRect();
+    if(pinch)zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d;}
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)stage.classList.remove('drag');};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+dlg.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoomAt(1.4,...mid());if(e.key==='-')zoomAt(1/1.4,...mid());if(e.key==='0')fitAll(true);});
+addEventListener('resize',()=>{if(dlg.open)fitAll(false);});
+
+/* ---------- Show the PDF résumé button only if the file is in assets/ ---------- */
+fetch('assets/Ezra_Lee_Resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok)document.getElementById('pdfBtn').hidden=false;}).catch(()=>{});
+}
+</script>
+</body>
+</html>
